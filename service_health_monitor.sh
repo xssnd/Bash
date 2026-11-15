@@ -251,6 +251,14 @@ collect_snapshot() {
       *) priority=5 ;;
     esac
 
+    [[ -n "$id" ]] || id=$unit
+    [[ -n "$load_state" ]] || load_state="unknown"
+    [[ -n "$active_state" ]] || active_state="unknown"
+    [[ -n "$sub_state" ]] || sub_state="n/a"
+    [[ -n "$unit_file_state" ]] || unit_file_state="n/a"
+    [[ -n "$n_restarts" ]] || n_restarts="n/a"
+    [[ -n "$exec_status" ]] || exec_status="n/a"
+    [[ -n "$description" ]] || description="n/a"
     id=$(sanitize_field "$id")
     load_state=$(sanitize_field "$load_state")
     active_state=$(sanitize_field "$active_state")
